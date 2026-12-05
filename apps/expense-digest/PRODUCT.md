@@ -32,7 +32,17 @@ The digest arrives as a receipt: last month, itemised by category, with short "c
 - Next.js 16 App Router, Postgres (Neon on Vercel), Resend for email, Anthropic API for notes. Lives at `apps/expense-digest` in the suite monorepo and deploys as its own Vercel project.
 - CSV formats: CommBank, NAB, Westpac, ANZ and most header-based exports.
 - Email HTML (`lib/receipt.ts`) must render in mail clients: inline styles, no web fonts guaranteed.
-- Undecided: domain, automatic bank sync (on the suite roadmap as "next").
+- Undecided: domain.
+- Statement import (decided 2026-12-05): manual upload of CommBank Transaction Summary PDFs or CSV exports, prompted by reminder emails. Kept because it costs nothing and takes about a minute a month.
+
+## End Goal: Automatic Bank Sync
+
+Once Expense Digest has enough users to carry the cost, replace manual uploads with automatic bank sync through Basiq (Australian Consumer Data Right aggregator). Users connect their bank once; transactions arrive daily and the receipt just lands.
+
+- Why not now: Basiq is about AUD 0.50 per connected user per month with a 500 per month minimum (checked 2026-12-05), roughly 6,000 a year for a single user. It pays for itself at around 1,000 users.
+- Cheaper personal bridge, if manual upload becomes a chore first: PocketSmith (consumer app with CDR bank feeds and a personal developer key, roughly 10 to 40 a month). Not chosen yet; confirm it supports CommBank feeds before building.
+- Becoming an accredited data recipient directly is out of scope (audits, insurance, compliance).
+- The import path already normalises everything to one transaction shape (`lib/csv.ts`), so a Basiq feed slots in as another source with the same de-duplication.
 
 ## Brand Commitments
 

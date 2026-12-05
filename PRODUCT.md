@@ -37,7 +37,7 @@ The landing site introduces the founder, what he builds, why, and the end goal, 
 ## Capabilities and Constraints
 
 Apps:
-1. **Expense Digest**: monthly receipt-style email that analyses your spending. A working v1 lives at `apps/expense-digest` (CommBank CSV import, Claude-written notes, Vercel Cron, Resend). Moved into the monorepo 2026-12-04; it uses the suite design language with its own name and icon, dark only, and a subtle "Powered by guild&" credit. App-specific record: `apps/expense-digest/PRODUCT.md`.
+1. **Expense Digest**: monthly receipt-style email that analyses your spending. A working v1 lives at `apps/expense-digest` (CommBank CSV import, Claude-written notes, Vercel Cron, Resend). Moved into the monorepo 2026-12-04; it uses the suite design language with its own name and icon, dark only, and a subtle "Powered by guild&" credit. End goal: automatic bank sync through Basiq once the user base covers its cost (decided 2026-12-05); until then, manual PDF/CSV upload. App-specific record: `apps/expense-digest/PRODUCT.md`.
 2. **Agent dev board**: Jira-like board where multiple AI agents and humans work tickets with shared context. Early concept only.
 
 Contributor programme: open-source contributors submit through an approved channel; accepted apps get featured with a creator profile. The mechanism isn't built yet; describe it as intent, not as a live system.

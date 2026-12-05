@@ -54,8 +54,8 @@ export const products: readonly Product[] = [
       {
         title: "Automatic bank sync",
         detail:
-          "No more manual exports. Connect your bank once and transactions flow in on their own, so the digest just arrives.",
-        stage: "next",
+          "The end goal: connect your bank once through Australia’s open banking and transactions flow in on their own, so the digest just arrives. It switches on once enough people use Expense Digest to cover the cost of the bank connection.",
+        stage: "planned",
       },
     ],
   },
