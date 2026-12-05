@@ -9,7 +9,7 @@ export const maxDuration = 60;
 // Import a statement without the browser, e.g. from an iPhone Shortcut on the share sheet.
 //
 //   POST /api/import
-//   Authorization: Bearer $IMPORT_TOKEN
+//   Authorization: $IMPORT_TOKEN (or "Bearer $IMPORT_TOKEN")
 //   Body: the file itself (any content type), or multipart form data with one or more file fields.
 //   Optional ?name=statement.pdf names a raw upload.
 //

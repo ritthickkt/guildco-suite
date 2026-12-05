@@ -30,11 +30,15 @@ export async function checkPassword(input: string): Promise<boolean> {
   return safeEqual(await hmac(`pw:${input}`), await hmac(`pw:${expected}`));
 }
 
-/** For the import API: a long random IMPORT_TOKEN sent as `Authorization: Bearer …`. */
+/**
+ * For the import API: a long random IMPORT_TOKEN in the Authorization header, either as
+ * `Bearer <token>` or the bare token (some clients, like Shortcuts on macOS, make the space awkward).
+ */
 export async function checkImportToken(header: string | null): Promise<boolean> {
   const expected = process.env.IMPORT_TOKEN;
-  if (!expected || expected.length < 32 || !header?.startsWith("Bearer ")) return false;
-  return safeEqual(await hmac(`import:${header.slice(7).trim()}`), await hmac(`import:${expected}`));
+  const given = header?.trim().replace(/^Bearer\s+/i, "");
+  if (!expected || expected.length < 32 || !given) return false;
+  return safeEqual(await hmac(`import:${given}`), await hmac(`import:${expected}`));
 }
 
 export async function createSessionToken(): Promise<string> {
