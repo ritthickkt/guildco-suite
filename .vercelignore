@@ -1,0 +1,11 @@
+# Only source goes to Vercel; it installs and builds itself
+node_modules
+**/node_modules
+.turbo
+**/.turbo
+**/.next
+**/.vercel
+**/.env*.local
+.env
+.impeccable
+*.tsbuildinfo
