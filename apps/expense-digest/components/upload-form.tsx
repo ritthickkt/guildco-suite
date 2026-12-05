@@ -5,6 +5,7 @@ import { useActionState, useRef, useState } from "react";
 import { uploadStatements, type UploadResult } from "@/app/actions";
 import { shortDate } from "@/lib/format";
 import { Button, Card, linkClass } from "./ui";
+import { Arrive } from "./motion";
 
 export function UploadForm() {
   const [result, action, pending] = useActionState<UploadResult | null, FormData>(uploadStatements, null);
@@ -79,6 +80,7 @@ export function UploadForm() {
       </form>
 
       {result && (
+        <Arrive id={result.files.map((f) => `${f.name}:${f.added}`).join("|")}>
         <Card>
           <h2 className="text-[16px] font-bold tracking-[-0.01em]">{added ? `Added ${added} new transaction${added === 1 ? "" : "s"}` : "Nothing new to add"}</h2>
           <ul className="mt-4 space-y-2.5 text-[14px]">
@@ -107,6 +109,7 @@ export function UploadForm() {
             </div>
           )}
         </Card>
+        </Arrive>
       )}
     </div>
   );

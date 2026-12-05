@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { Nav } from "@/components/nav";
+import { MotionProvider } from "@/components/motion";
 import { Mark, PoweredBy } from "@/components/ui";
 import { logout } from "../actions";
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
+    <MotionProvider>
     <div className="relative isolate flex min-h-dvh flex-col">
       <div
         aria-hidden
@@ -32,5 +34,6 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <PoweredBy />
       </footer>
     </div>
+    </MotionProvider>
   );
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CategoryLine, Report } from "@/lib/report";
 import { aud, pctChange } from "@/lib/format";
 import { Trend } from "./ui";
+import { Grow } from "./motion";
 
 /** Hover/focus tooltip. Pure CSS so these charts stay server components. */
 function Tip({ children }: { children: React.ReactNode }) {
@@ -33,7 +34,7 @@ export function CategoryBars({ lines, report }: { lines: CategoryLine[]; report:
   const max = Math.max(1, ...lines.map((l) => Math.max(l.total, l.budget ?? 0)));
   return (
     <ul className="-my-1.5 space-y-1">
-      {lines.map((l) => {
+      {lines.map((l, i) => {
         const over = l.budget !== null && l.total > l.budget;
         const width = (Math.max(0, l.total) / max) * 100;
         return (
@@ -51,7 +52,9 @@ export function CategoryBars({ lines, report }: { lines: CategoryLine[]; report:
                 </span>
               </div>
               <div className="relative h-2 rounded-full bg-track">
-                <div
+                <Grow
+                  axis="x"
+                  index={i}
                   className={`absolute inset-y-0 left-0 rounded-full ${over ? "bg-over" : "bg-bar"}`}
                   style={{ width: `${width}%` }}
                 />
@@ -106,7 +109,7 @@ export function TrendChart({ report }: { report: Report }) {
             <div key={t} className="absolute inset-x-0 border-t border-line" style={{ bottom: `${(t / max) * 100}%` }} />
           ))}
           <div className="absolute inset-0 flex items-end gap-[2px] sm:gap-1">
-            {trend.map((t) => {
+            {trend.map((t, i) => {
               const selected = t.month.key === report.month.key;
               return (
                 <Link
@@ -116,8 +119,10 @@ export function TrendChart({ report }: { report: Report }) {
                   aria-label={`${t.month.label}: ${t.hasData ? aud(t.total) : "no data"}`}
                 >
                   {t.hasData ? (
-                    <div
-                      className={`w-full max-w-9 rounded-t-[5px] transition-colors duration-200 ${selected ? "bg-bar shadow-[0_-6px_24px_-6px_rgb(61_123_209/0.7)]" : "bg-bar-soft group-hover:bg-bar/60"}`}
+                    <Grow
+                      axis="y"
+                      index={i}
+                      className={`w-full max-w-9 rounded-t-[5px] ${selected ? "bg-bar shadow-[0_-6px_24px_-6px_rgb(61_123_209/0.7)]" : "bg-bar-soft group-hover:bg-bar/60"}`}
                       style={{ height: `${Math.max(1, (t.total / max) * 100)}%` }}
                     />
                   ) : (

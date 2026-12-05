@@ -5,6 +5,7 @@ import { selectedMonth } from "@/lib/selected-month";
 import { loadMonth } from "@/lib/report";
 import { aud, pctChange, shortDate } from "@/lib/format";
 import { MonthPicker } from "@/components/month-picker";
+import { CountUp } from "@/components/motion";
 import { CategoryBars, TrendChart } from "@/components/charts";
 import { Card, CardTitle, EmptyState, PageHeader, PageSkeleton, Trend, linkClass } from "@/components/ui";
 
@@ -30,12 +31,12 @@ function Change({ current, base, label }: { current: number; base: number; label
   );
 }
 
-function Stat({ label, value, tone, children }: { label: string; value: string; tone?: "over"; children: React.ReactNode }) {
+function Stat({ label, value, tone, children }: { label: string; value: number | null; tone?: "over"; children: React.ReactNode }) {
   return (
     <div className="px-5 py-5 sm:px-6 sm:py-6">
       <div className="text-[13px] font-medium text-ink-2">{label}</div>
       <div className={`num mt-2 text-[clamp(1.6rem,2.6vw,2.1rem)] font-bold leading-none tracking-[-0.03em] ${tone === "over" ? "text-over" : ""}`}>
-        {value}
+        {value === null ? "—" : <CountUp value={value} />}
       </div>
       <div className="mt-2.5 text-[12.5px] leading-snug">{children}</div>
     </div>
@@ -67,7 +68,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/">["search
         aria-label="Month summary"
         className="grid grid-cols-2 overflow-hidden rounded-2xl border border-line bg-surface lg:grid-cols-4 [&>*]:border-line [&>*:nth-child(odd)]:border-r [&>*:nth-child(-n+2)]:border-b lg:[&>*]:!border-b-0 lg:[&>*:not(:last-child)]:border-r"
       >
-        <Stat label="Spent" value={aud(report.total)}>
+        <Stat label="Spent" value={report.total}>
           {report.hasPrevious ? (
             <Change current={report.total} base={report.previousTotal} label={report.previousMonth.short} />
           ) : (
@@ -76,7 +77,7 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/">["search
         </Stat>
         <Stat
           label={left === null || left >= 0 ? "Left in budget" : "Over budget"}
-          value={left === null ? "—" : aud(Math.abs(left))}
+          value={left === null ? null : Math.abs(left)}
           tone={left !== null && left < 0 ? "over" : undefined}
         >
           {left === null ? (
@@ -90,14 +91,14 @@ async function Overview({ searchParams }: { searchParams: PageProps<"/">["search
             </span>
           )}
         </Stat>
-        <Stat label={report.historyMonths ? `${report.historyMonths}-month average` : "Average"} value={report.historyMonths ? aud(report.averageTotal) : "—"}>
+        <Stat label={report.historyMonths ? `${report.historyMonths}-month average` : "Average"} value={report.historyMonths ? report.averageTotal : null}>
           {report.historyMonths ? (
             <Change current={report.total} base={report.averageTotal} label="average" />
           ) : (
             <span className="text-ink-3">Upload earlier months</span>
           )}
         </Stat>
-        <Stat label="Income" value={aud(report.income)}>
+        <Stat label="Income" value={report.income}>
           {report.income ? (
             <span className="text-ink-2">
               Net{" "}

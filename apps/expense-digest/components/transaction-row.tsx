@@ -6,6 +6,7 @@ import { CATEGORIES, IGNORE } from "@/lib/categorise";
 import { aud } from "@/lib/format";
 import { CategorySelect } from "./category-select";
 import { buttonClass } from "./ui";
+import { Expand } from "./motion";
 
 export interface RowPart {
   category: string;
@@ -92,7 +93,9 @@ export function TransactionRow({ row }: { row: RowData }) {
         </ul>
       )}
 
-      {editing && <SplitEditor id={panelId} row={row} onDone={() => setEditing(false)} />}
+      <Expand open={editing}>
+        <SplitEditor id={panelId} row={row} onDone={() => setEditing(false)} />
+      </Expand>
     </li>
   );
 }
