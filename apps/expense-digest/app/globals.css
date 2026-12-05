@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/*
+ * Guild & Co design language (apps/web), tuned for a working screen:
+ * same ground, ink, Satoshi and Classic Blue; no film grain or ambient motion.
+ * The paper receipt stays light: it is this app's signature material.
+ */
+@theme {
+  --color-ground: #060708;
+  --color-ground-2: #0b0c0f;
+  --color-surface: #101115;
+  --color-surface-2: #15161b;
+  --color-ink: #f5f4f1;
+  --color-ink-2: #a3a4ac;
+  --color-ink-3: #8b8c94;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-strong: rgb(255 255 255 / 0.14);
+  --color-track: rgb(255 255 255 / 0.06);
+
+  /* Classic Blue (#0F4C81) and its lifted tints for light on black */
+  --color-classic: #0f4c81;
+  --color-glow: #3d7bd1;
+  --color-glow-soft: #a9c7ec;
+
+  /* data: one hue for spend; status colours always paired with a text label */
+  --color-bar: #3d7bd1;
+  --color-bar-soft: #1d3554;
+  --color-over: #f07a7a;
+  --color-good: #6fd3a0;
+
+  --color-paper: #fbf8f4;
+  --color-paper-ink: #1b1c20;
+  --color-paper-faded: #6f6a64;
+
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-receipt: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  scrollbar-color: #2a2b31 var(--color-ground);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-glow-soft);
+  color: #061226;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-glow-soft);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: var(--color-ink-3);
+  opacity: 1;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* money and dates: aligned figures */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* native selects, drawn to match: pill, hairline, our own chevron */
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238b8c94' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4.5 6.5 8 10l3.5-3.5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  background-size: 14px;
+  padding-right: 2rem;
+}
+
+/* first paint of a page: rise from slightly below, once */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.7s var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
