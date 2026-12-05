@@ -43,9 +43,9 @@ export const products: readonly Product[] = [
       "Drop in your bank export. On the 1st, a receipt of last month lands in your inbox, with notes on where the money went.",
     status: "in-use",
     context: ["money"],
-    repo: undefined, // e.g. "https://github.com/<you>/expense-digest"
+    repo: "https://github.com/ritthickkt/guildco-suite/tree/main/apps/expense-digest",
     today: [
-      "Export last month’s transactions from your bank as a CSV (CommBank NetBank today).",
+      "Download last month’s statement: a CommBank transaction summary PDF, or a CSV export from most Australian banks.",
       "Drop the file in. Overlapping exports are de-duplicated automatically.",
       "Get the breakdown: spend by category, trends, top merchants and budgets.",
       "On the 1st, a receipt-style email arrives with short notes from Claude on what changed.",
