@@ -5,10 +5,9 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { SESSION_COOKIE, SESSION_DAYS, checkPassword, createSessionToken } from "@/lib/auth";
 import { requireSession } from "@/lib/session";
-import { parseStatement, withDedupeKeys } from "@/lib/csv";
-import { parsePdfStatement } from "@/lib/pdf";
+import { importStatement, type ImportResult } from "@/lib/import";
 import { CATEGORIES, SPENDING_CATEGORIES } from "@/lib/categorise";
-import { deleteRule, getTransaction, insertTransactions, saveBudgets, saveInsights, saveSplit, setRule } from "@/lib/db";
+import { deleteRule, getTransaction, saveBudgets, saveInsights, saveSplit, setRule } from "@/lib/db";
 import { loadMonth } from "@/lib/report";
 import { generateInsights } from "@/lib/insights";
 import { sendReceipt } from "@/lib/send";
@@ -41,26 +40,14 @@ export async function logout() {
 // ---- upload ----
 
 export interface UploadResult {
-  files: { name: string; parsed: number; added: number; from?: string; to?: string; error?: string }[];
+  files: ImportResult[];
 }
 
 export async function uploadStatements(_prev: UploadResult | null, formData: FormData): Promise<UploadResult> {
   await requireSession();
   const files = formData.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
-  const results: UploadResult["files"] = [];
-  for (const file of files) {
-    try {
-      const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
-      const txns = isPdf
-        ? await parsePdfStatement(await file.arrayBuffer(), file.name)
-        : parseStatement(await file.text(), file.name);
-      const added = await insertTransactions(withDedupeKeys(txns));
-      const dates = txns.map((t) => t.date).sort();
-      results.push({ name: file.name, parsed: txns.length, added, from: dates[0], to: dates.at(-1) });
-    } catch (err) {
-      results.push({ name: file.name, parsed: 0, added: 0, error: err instanceof Error ? err.message : String(err) });
-    }
-  }
+  const results: ImportResult[] = [];
+  for (const file of files) results.push(await importStatement(file.name, await file.arrayBuffer()));
   revalidatePath("/", "layout");
   return { files: results };
 }

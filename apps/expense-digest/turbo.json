@@ -1,6 +1,8 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "extends": ["//"],
+  "extends": [
+    "//"
+  ],
   "tasks": {
     "build": {
       "env": [
@@ -12,7 +14,8 @@
         "REPORT_TO",
         "REPORT_FROM",
         "RESEND_API_KEY",
-        "ANTHROPIC_API_KEY"
+        "ANTHROPIC_API_KEY",
+        "IMPORT_TOKEN"
       ]
     }
   }

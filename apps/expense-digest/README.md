@@ -54,3 +54,16 @@ Use a long, unique `APP_PASSWORD`: this page holds your bank transactions.
 - Built-in category rules and transfer detection: `lib/categorise.ts` (rules you set in the UI take priority)
 - CSV formats: `lib/csv.ts` (CommBank, NAB, Westpac, ANZ and most header-based exports)
 - Receipt email design: `lib/receipt.ts` · AI notes prompt: `lib/insights.ts`
+
+## Import from your phone
+
+`POST /api/import` takes a statement without the browser, authorised by `IMPORT_TOKEN`:
+
+```sh
+curl -X POST https://expense-digest.vercel.app/api/import \
+  -H "Authorization: Bearer $IMPORT_TOKEN" --data-binary @TransactionSummary.pdf
+```
+
+It replies with one line ("Added 148 new transactions (2 Nov – 1 Dec).") or JSON with `Accept: application/json`.
+An iPhone Shortcut on the share sheet does the same: in the CommBank app, share the transaction summary
+to "Send to Expense Digest" (Get Contents of URL → POST, `Authorization` header, body = Shortcut Input as File).

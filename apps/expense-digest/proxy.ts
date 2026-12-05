@@ -10,6 +10,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except the login page, the cron endpoint (has its own secret), and static assets
-  matcher: ["/((?!login|api/cron|_next/static|_next/image|favicon.ico|icon.svg).*)"],
+  // Everything except the login page, the cron and import endpoints (each has its own secret), and static assets
+  matcher: ["/((?!login|api/cron|api/import|_next/static|_next/image|favicon.ico|icon.svg).*)"],
 };
